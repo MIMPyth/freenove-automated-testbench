@@ -1,0 +1,140 @@
+{
+  "started_utc": "2026-11-17T18:36:01.340095+00:00",
+  "source": "physical_usb",
+  "port": "COM5",
+  "checks": [
+    {
+      "name": "USB request/reply",
+      "passed": true,
+      "details": "PING acknowledged"
+    },
+    {
+      "name": "Reject UNKNOWN",
+      "passed": true,
+      "details": "Explicit error reply received"
+    },
+    {
+      "name": "Reject LED -1",
+      "passed": true,
+      "details": "Explicit error reply received"
+    },
+    {
+      "name": "Reject LED 256",
+      "passed": true,
+      "details": "Explicit error reply received"
+    },
+    {
+      "name": "Reject LED abc",
+      "passed": true,
+      "details": "Explicit error reply received"
+    },
+    {
+      "name": "Reject XXXXXXXXXXXX",
+      "passed": true,
+      "details": "Explicit error reply received"
+    },
+    {
+      "name": "Parser recovery",
+      "passed": true,
+      "details": "Valid command accepted after invalid/overlong input"
+    },
+    {
+      "name": "Cycle 1: optical response",
+      "passed": true,
+      "details": "on-minus-off=207.0 ADC; required=25.0"
+    },
+    {
+      "name": "Cycle 1: return to baseline",
+      "passed": true,
+      "details": "baseline change=1.0 ADC; allowed=82.8"
+    },
+    {
+      "name": "Cycle 2: optical response",
+      "passed": true,
+      "details": "on-minus-off=207.0 ADC; required=25.0"
+    },
+    {
+      "name": "Cycle 2: return to baseline",
+      "passed": true,
+      "details": "baseline change=1.0 ADC; allowed=82.8"
+    },
+    {
+      "name": "Cycle 3: optical response",
+      "passed": true,
+      "details": "on-minus-off=207.0 ADC; required=25.0"
+    },
+    {
+      "name": "Cycle 3: return to baseline",
+      "passed": true,
+      "details": "baseline change=1.0 ADC; allowed=82.8"
+    },
+    {
+      "name": "Idle watchdog: optical off state",
+      "passed": true,
+      "details": "idle=610.0, off=607.0, on=814.0 ADC; requires distinguishable on/off levels"
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "off": {
+        "median": 607,
+        "stddev": 0.0
+      },
+      "on": {
+        "median": 814,
+        "stddev": 0.4
+      },
+      "recovery": {
+        "median": 608,
+        "stddev": 0.5741080037762929
+      },
+      "rise_adc": 207,
+      "required_rise_adc": 25,
+      "recovery_error_adc": 1
+    },
+    {
+      "cycle": 2,
+      "off": {
+        "median": 607,
+        "stddev": 0.0
+      },
+      "on": {
+        "median": 814,
+        "stddev": 0.466476151587624
+      },
+      "recovery": {
+        "median": 608,
+        "stddev": 0.48
+      },
+      "rise_adc": 207,
+      "required_rise_adc": 25,
+      "recovery_error_adc": 1
+    },
+    {
+      "cycle": 3,
+      "off": {
+        "median": 607,
+        "stddev": 0.0
+      },
+      "on": {
+        "median": 814,
+        "stddev": 0.4270831300812524
+      },
+      "recovery": {
+        "median": 608,
+        "stddev": 0.48
+      },
+      "rise_adc": 207,
+      "required_rise_adc": 25,
+      "recovery_error_adc": 1
+    }
+  ],
+  "criteria": {
+    "minimum_rise_adc": 25,
+    "noise_multiplier": 6,
+    "recovery_tolerance": "max(50 ADC, 40% of measured rise)"
+  },
+  "error": null,
+  "overall": "PASS"
+}
