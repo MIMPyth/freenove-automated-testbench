@@ -76,7 +76,7 @@ The demonstrated setup used Python 3.14.6 on Windows, Arduino IDE 2.3.11, pyseri
 
 ### 3. Run a physical test
 
-Use the port reported for your board; `COM5` was used for the demonstration:
+Pass the port reported for your board; `COM5` was used for the demonstration. If `--port` is left out and exactly one USB serial device is connected, that port is used automatically.
 
 ```powershell
 .\.venv\Scripts\python.exe run_bench.py --port COM5
@@ -137,6 +137,17 @@ The idle check withholds commands for 5.5 seconds and compares the resulting lig
 
 These are demonstration acceptance criteria, not manufacturer accuracy specifications. The deliberately invalid commands test software handling; the LED response and shutoff checks use the physical circuit.
 
+## Software tests (no hardware needed)
+
+`tests/fake_board.py` simulates the firmware: the same serial commands and error replies, the 39-character line limit, the five-second idle shutoff, and a light reading that follows the LED PWM. Time is simulated, so a full run takes milliseconds.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest
+```
+
+The tests check the pass criteria, protocol handling and timeouts, and complete runs against the simulated board: a working bench gives PASS (exit 0), a dead LED or a missing idle shutoff gives FAIL (exit 1), and a wrong firmware reply or an unopenable port gives ERROR (exit 2). They also check that the LED is switched off at the end and that all four result files are written. They test the Python runner, not the physical circuit or the real firmware.
+
 ## Troubleshooting and limits
 
 - **LED stays off:** check its polarity, the 220 Ω resistor, the D9 socket, and shared ground. Resolve this before interpreting optical checks.
@@ -153,8 +164,12 @@ Earlier attempts failed when the LED did not light or its optical response was i
 
 ```text
 firmware/LightTestBench/   Board firmware
-run_bench.py              Python hardware test runner
+run_bench.py              Command-line entry point: port, run, save
+bench.py                  Serial protocol, test stages and pass criteria
+report.py                 JSON, CSV, graph and Markdown output
+tests/                    pytest tests with a simulated board
 requirements.txt          Runtime dependencies
+requirements-dev.txt      Runtime dependencies + pytest
 docs/WIRING.md            Complete final wiring guide
 docs/images/              Circuit photograph and PASS screenshot
 evidence/passing-run/     Report, raw measurements, graph, and evidence view
